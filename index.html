@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio – ITE 170 · NOVA</title>
+
+  <!-- Phosphor icons (https://phosphoricons.com) -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Shared site styles (used by every page) -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- ============================================================
+    ONE-PAGE PORTFOLIO WITH BOOKMARK LINKS
+    ────────────────────────────────────────────────────────────
+    The nav at the top has 5 bookmarks that JUMP to sections
+    farther down this same page:
+       1. Home     — hero slideshow      (#home)
+       2. Images   — photo gallery       (#images)
+       3. Video    — featured video      (#video)
+       4. About    — your story + skills (#about)
+       5. Contact  — form + email        (#contact)
+
+    Bookmarks work because each section has an id="..." that
+    matches the href="#..." in the nav link.
+
+    Everything is in THIS file:
+       • HTML  (page structure, below)
+       • CSS   (inside the <style> block)
+       • JS    (the slideshow at the bottom)
+
+    HOW TO EDIT:
+       • Find a ★ comment — that marks something to replace.
+       • Search Cmd+F / Ctrl+F for HOME, IMAGES, VIDEO,
+         ABOUT, CONTACT to jump around.
+  ============================================================ -->
+
+</head>
+
+<body>
+
+  <!-- Skip link: appears when a keyboard user presses Tab on page load.
+       Lets screen-reader and keyboard users jump straight to <main>,
+       past the navigation. (Required for WCAG 2.4.1 — Bypass Blocks.) -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ============================================================
+    HEADER + BOOKMARK NAV
+    Each link's href="#xxx" jumps to the section with id="xxx"
+    farther down the page.
+  ============================================================ -->
+  <header>
+    <a class="brand" href="#home">Paul<span>Bakken</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="toggleNav()">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#images">Images</a>
+      <a href="#video">Video</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- ════════════════════════════════════════════════════════
+      ★ HOME — hero slideshow
+      Replace each <img src="..."> with your own image.
+    ════════════════════════════════════════════════════════ -->
+    <!-- aria-roledescription tells screen readers this is a slideshow.
+         alt="" marks decorative images so they're skipped. The text
+         content (h1/p) is what gets announced. -->
+    <section class="hero" id="home" aria-roledescription="slideshow" aria-label="Welcome">
+      <div class="hero-slide active" aria-hidden="false">
+        <img src="images/hero_image.png" alt="Extensive technological multimedia setup" />
+      </div>
+      <div class="hero-slide" aria-hidden="true">
+        <img src="images/05_moog_synth_fisheye.png" alt="Syntheziser in the middle of a warehouse" />
+      </div>
+      <div class="hero-slide" aria-hidden="true">
+        <img src="images/02_synth_podium.png" alt="hero code" />
+      </div>
+
+      <div class="hero-text">
+        <h1>Paul Bakken</h1>
+        <p>Multimedia director/creator and student at NOVA.
+           Creating and perfecting projects from scratch.</p>
+        <a href="#about" class="btn">About Me <span aria-hidden="true">→</span></a>
+      </div>
+
+      <!-- Pause control — WCAG requires a way to pause auto-moving content. -->
+      <button class="hero-pause" id="hero-pause" aria-label="Pause slideshow" aria-pressed="false">
+        <i class="ph ph-pause" aria-hidden="true"></i>
+      </button>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+      ★ IMAGES — photo gallery
+      Swap the placehold.co URLs for images/your-photo.jpg.
+    ════════════════════════════════════════════════════════ -->
+    <section class="inner" id="images" aria-labelledby="images-heading">
+      <h2 id="images-heading">Image Gallery</h2>
+      <p>Click any photo to open the slideshow. Use ← → arrows or Tab to navigate, Enter to open, Esc to close.</p>
+
+      <!-- ★ ALT TEXT MATTERS
+           Replace each alt="..." with a short DESCRIPTION of the photo
+           ("Sunset over Annandale campus") — not "Photo 1". Screen
+           readers read the alt text aloud. If a photo is purely
+           decorative, use alt="". -->
+      <div class="gallery">
+        <button type="button" class="gallery-item" aria-label="Open photo 1 in slideshow">
+          <img src="images/02_synth_podium.png" alt="Photo 1 — A Syntheziser on a podium in the middle of a warehouse" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Open photo 2 in slideshow">
+          <img src="images/03_synth_podium_above.png" alt="Photo 2 — A Syntheziser on a podium in the middle of a warehouse from above" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Open photo 3 in slideshow">
+          <img src="images/04_synth_corner.png" alt="Photo 3 — A Syntheziser on a podium in the middle of a warehouse from the corner" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Open photo 4 in slideshow">
+          <img src="images/01_moog_synth.png" alt="Photo 4 — A closeup photo of a syntheziser" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Open photo 5 in slideshow">
+          <img src="images/05_moog_synth_fisheye.png" alt="Photo 5 — A Syntheziser on a podium in the middle of a warehouse shot with a fisheye lens" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Open photo 6 in slideshow">
+          <img src="images/07_speaker_single.png" alt="Photo 6 — A closeup of a speaker" />
+        </button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+      LIGHTBOX SLIDESHOW (overlay — opens when a gallery image is clicked)
+    ════════════════════════════════════════════════════════ -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+      <button class="lightbox-btn lightbox-close" aria-label="Close slideshow" onclick="closeLightbox()">
+        <i class="ph ph-x" aria-hidden="true"></i>
+      </button>
+      <button class="lightbox-btn lightbox-prev" aria-label="Previous photo" onclick="changeSlide(-1)">
+        <i class="ph ph-caret-left" aria-hidden="true"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="" />
+      <button class="lightbox-btn lightbox-next" aria-label="Next photo" onclick="changeSlide(1)">
+        <i class="ph ph-caret-right" aria-hidden="true"></i>
+      </button>
+      <!-- aria-live="polite" announces slide changes to screen readers -->
+      <div class="lightbox-counter" id="lightbox-counter" aria-live="polite">1 of 6</div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════
+      ★ VIDEO — featured video
+      Replace src="..." with media/your-video.mp4.
+    ════════════════════════════════════════════════════════ -->
+    <section class="inner" id="video">
+      <h2>Featured Video</h2>
+      <p>A short video project - Showcasing work done in ITE170 and beyond</p>
+
+      <div class="video-wrap">
+        
+        <video src="images/bakken_capstone.mov"
+               controls
+               poster="images/pauls_trips.png"></video>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+      ★ PROJECTS — three project cards
+      Replace the titles, descriptions, and links below.
+    ════════════════════════════════════════════════════════ -->
+    <section class="inner" id="projects">
+      <h2>Projects</h2>
+      <p>A few things I've been working on this semester.</p>
+
+      <div class="projects">
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-icon" aria-hidden="true"><i class="ph ph-certificate"></i></div>
+            <h3>Certifications</h3>
+          </div>
+          <p>Industry certifications I've earned, including coursework
+             in web design, accessibility, and digital media tools.</p>
+          <a href="certifications.html" aria-label="View certifications page">View certificates <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-icon" aria-hidden="true"><i class="ph ph-robot"></i></div>
+            <h3>AI Projects</h3>
+          </div>
+          <p>Experiments with AI tools — prompt design, image generation,
+             and small apps built with the Claude and OpenAI APIs.</p>
+          <a href="ai-projects.html" aria-label="View AI projects page">See AI work <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-icon" aria-hidden="true"><i class="ph ph-globe"></i></div>
+            <h3>Websites</h3>
+          </div>
+          <p>Responsive sites built with HTML, CSS, and JavaScript,
+             including this portfolio and class projects from ITE 170.</p>
+          <a href="websites.html" aria-label="View websites page">Browse sites <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+      ★ ABOUT — your story + skills
+      Replace the photo, name, story, and skill tags.
+    ════════════════════════════════════════════════════════ -->
+    <section class="inner" id="about">
+      <h2>About Me</h2>
+
+      <div class="about-grid">
+        <!-- Profile photo placeholder. Replace src with images/profile.jpg
+             and update alt to "Portrait of [Your Name]". -->
+        <img class="about-photo"
+             src="https://placehold.co/600x600/7c5cff/ffffff?text=PB"
+             alt="Intiials PB" />
+
+        <div>
+          <h3>Hi, Paul Bakken</h3>
+          <p>I'm a student at NOVA Annandale studying Web and Multimedia.
+             I love building projects that are accessable, meaningful, and learning
+             new tools along the way.</p>
+          <p>Outside of class, I'm into making music, video games, and skateboarding.
+             Replace this paragraph with something that's true about you.</p>
+
+          <div class="skills">
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">HTMX</span>
+            <span class="skill">Photography</span>
+            <span class="skill">Video Editing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+      ★ CONTACT — form + email
+      Replace the email address with your real one.
+    ════════════════════════════════════════════════════════ -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get in Touch</h2>
+      <p>Have a question or want to connect? Send me a message.</p>
+
+      <div class="contact-grid">
+        <!-- ★ FORMSPREE
+             Sign up at https://formspree.io/, create a form, and paste
+             your endpoint URL into the action attribute below.
+             Format:  https://formspree.io/f/YOUR_FORM_ID
+
+             ACCESSIBILITY NOTES:
+             • Every input has a real <label for="..."> tied to its id —
+               screen readers announce the label when the field is focused.
+             • Placeholder text is NOT a label (it disappears on typing).
+             • aria-required tells assistive tech the field is mandatory. -->
+        <form class="form"
+              action="https://formspree.io/f/xkoybnkz"
+              method="POST"
+              aria-labelledby="contact-heading">
+          <label for="name">Name <span class="required" aria-hidden="true">*</span></label>
+          <input id="name" type="text" name="name"
+                 placeholder="Your name" required aria-required="true" autocomplete="name" />
+
+          <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+          <input id="email" type="email" name="email"
+                 placeholder="you@example.com" required aria-required="true" autocomplete="email" />
+
+          <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message"
+                    placeholder="What would you like to say?" required aria-required="true"></textarea>
+
+          <!-- Optional: redirect after submission -->
+          <!-- <input type="hidden" name="_next" value="https://yoursite.com/thanks.html" /> -->
+          <input type="hidden" name="_subject" value="New portfolio message" />
+          <button type="submit" class="btn">Send Message <span aria-hidden="true">→</span></button>
+        </form>
+
+        <div class="contact-info" aria-label="Other ways to reach me">
+          <h3>Find me online</h3>
+          <a href="mailto:bakkenandpaul@protonmail.com">
+            <i class="ph ph-envelope" aria-hidden="true"></i>
+            <span>bakkenandpaul@protonmail.com</span>
+          </a>
+          <a href="https://www.linkedin.com/in/paul-bakken-57624936a/" target="_blank" rel="noopener">
+            <i class="ph ph-linkedin-logo" aria-hidden="true"></i>
+            <span>LinkedIn <span class="sr-only">(opens in a new tab)</span></span>
+          </a>
+          <a href="https://github.com/pb62232-pixel" target="_blank" rel="noopener">
+            <i class="ph ph-github-logo" aria-hidden="true"></i>
+            <span>GitHub <span class="sr-only">(opens in a new tab)</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Paul Bakken · ITE 170 · NOVA Annandale</p>
+  </footer>
+
+  <!-- ============================================================
+    JAVASCRIPT — two small features
+       1. Hero slideshow — auto-cycles every 4 seconds
+       2. handleSubmit() — pretends to send the contact form
+  ============================================================ -->
+  <script>
+    // ── 1. HERO SLIDESHOW ──
+    // Auto-cycles every 5 seconds. Pausable (WCAG 2.2.2) and respects
+    // the user's "Reduce motion" OS setting — never auto-plays then.
+    const slides = document.querySelectorAll('.hero-slide');
+    const pauseBtn = document.getElementById('hero-pause');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let heroTimer = null;
+
+    function showSlide(i) {
+      slides[current].classList.remove('active');
+      slides[current].setAttribute('aria-hidden', 'true');
+      current = (i + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      slides[current].setAttribute('aria-hidden', 'false');
+    }
+    function startHero() {
+      if (heroTimer) return;
+      heroTimer = setInterval(() => showSlide(current + 1), 5000);
+      pauseBtn.setAttribute('aria-pressed', 'false');
+      pauseBtn.setAttribute('aria-label', 'Pause slideshow');
+      pauseBtn.querySelector('i').className = 'ph ph-pause';
+    }
+    function stopHero() {
+      clearInterval(heroTimer);
+      heroTimer = null;
+      pauseBtn.setAttribute('aria-pressed', 'true');
+      pauseBtn.setAttribute('aria-label', 'Play slideshow');
+      pauseBtn.querySelector('i').className = 'ph ph-play';
+    }
+    pauseBtn.addEventListener('click', () => {
+      heroTimer ? stopHero() : startHero();
+    });
+    // Don't auto-start if the user prefers reduced motion.
+    if (!prefersReduced) startHero();
+    else stopHero();
+
+    // ── 2. LIGHTBOX SLIDESHOW ──
+    // Keyboard-friendly: Tab into a gallery photo, press Enter to open.
+    // Arrow keys navigate, Esc closes. Focus is trapped while open and
+    // returned to the photo that opened it on close (WCAG 2.4.3).
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox    = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const counter     = document.getElementById('lightbox-counter');
+    let currentImg = 0;
+    let lastFocused = null;
+
+    galleryItems.forEach((item, i) => {
+      item.addEventListener('click', () => openLightbox(i));
+    });
+
+    function openLightbox(i) {
+      lastFocused = document.activeElement;
+      currentImg = i;
+      updateLightbox();
+      lightbox.hidden = false;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      // Move focus to the close button so screen readers land in the dialog.
+      lightbox.querySelector('.lightbox-close').focus();
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      // Return focus to the gallery item the user opened — never lose them.
+      if (lastFocused) lastFocused.focus();
+    }
+    function changeSlide(dir) {
+      currentImg = (currentImg + dir + galleryItems.length) % galleryItems.length;
+      updateLightbox();
+    }
+    function updateLightbox() {
+      const img = galleryItems[currentImg].querySelector('img');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      // Counter is an aria-live region — including the alt text means
+      // a screen reader announces the photo description on every slide
+      // change, not just "2 of 6" with no idea what's on screen.
+      const desc = img.alt ? `: ${img.alt}` : '';
+      counter.textContent = `${currentImg + 1} of ${galleryItems.length}${desc}`;
+    }
+
+    // Keyboard controls + focus trap
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape')     { closeLightbox(); return; }
+      if (e.key === 'ArrowLeft')  changeSlide(-1);
+      if (e.key === 'ArrowRight') changeSlide(1);
+      // Trap Tab so focus stays within the dialog
+      if (e.key === 'Tab') {
+        const focusables = lightbox.querySelectorAll('button');
+        const first = focusables[0];
+        const last  = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          last.focus(); e.preventDefault();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          first.focus(); e.preventDefault();
+        }
+      }
+    });
+    // Click backdrop (not the image/buttons) to close
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // ── 3. MOBILE NAV TOGGLE ──
+    // Opens/closes the slide-down menu on small screens.
+    function toggleNav() {
+      const nav = document.getElementById('primary-nav');
+      const btn = document.querySelector('.nav-toggle');
+      const isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+      btn.querySelector('i').className = isOpen ? 'ph ph-x' : 'ph ph-list';
+    }
+    // Close the menu after tapping a link.
+    document.querySelectorAll('#primary-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        const nav = document.getElementById('primary-nav');
+        if (nav.classList.contains('open')) toggleNav();
+      });
+    });
+  </script>
+
+</body>
+</html>
